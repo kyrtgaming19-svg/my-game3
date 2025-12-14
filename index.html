@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>German Tuff Assassinations</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Press Start 2P', cursive;
+}
+
+body {
+    height: 100vh;
+    background: url("bg.png") no-repeat center center/cover;
+    overflow: hidden;
+    color: white;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: -1;
+}
+
+/* TITLE */
+.title {
+    position: absolute;
+    top: 5%;
+    width: 100%;
+    text-align: center;
+    font-size: 22px;
+    color: #ff0080;
+    text-shadow: 4px 4px 0 black;
+}
+
+/* TOP BAR */
+.top-left, .top-right {
+    position: absolute;
+    top: 20px;
+    font-size: 10px;
+}
+
+.top-left { left: 20px; }
+.top-right {
+    right: 20px;
+    text-align: right;
+    line-height: 1.6;
+}
+
+/* MENU */
+.menu {
+    position: absolute;
+    top: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 20px;
+}
+
+.menu button {
+    padding: 18px 30px;
+    background: linear-gradient(135deg, #ff0080, #ffcc00);
+    border: 3px solid white;
+    color: black;
+    font-size: 12px;
+    cursor: pointer;
+    box-shadow: 0 0 15px #ff0080;
+    transition: 0.2s;
+}
+
+.menu button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px #ffcc00;
+}
+
+/* MUSIC */
+.music-btn {
+    padding: 10px 14px;
+    background: black;
+    border: 2px solid #ff0080;
+    color: #ff0080;
+    cursor: pointer;
+}
+
+/* ABOUT PANEL */
+.about-panel {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.about-box {
+    width: 80%;
+    max-width: 800px;
+    background: black;
+    border: 4px solid #ff0080;
+    padding: 30px;
+    font-size: 10px;
+    line-height: 1.8;
+    box-shadow: 0 0 40px #ff0080;
+}
+
+.about-box h2 {
+    color: #ffcc00;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.close-btn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: #ff0080;
+    border: none;
+    cursor: pointer;
+    color: black;
+    font-size: 10px;
+    display: block;
+    margin-left: auto;
+}
+</style>
+</head>
+
+<body>
+
+<div class="title">GERMAN TUFF ASSASSINATIONS</div>
+
+<!-- MUSIC TOGGLE -->
+<div class="top-left">
+    <button class="music-btn" onclick="toggleMusic()">MUSIC: ON</button>
+</div>
+
+<!-- CREATORS -->
+<div class="top-right">
+    CREATOR<br>
+    _KYRT YDAM ALINGCASTRE<br>
+    _JOHN DANIEL LAPID<br>
+    _EUAN RONQUILLO
+</div>
+
+<!-- MENU -->
+<div class="menu">
+    <button onclick="playGame()">PLAY GAME</button>
+    <button onclick="openAbout()">ABOUT</button>
+</div>
+
+<!-- ABOUT UI -->
+<div class="about-panel" id="aboutPanel">
+    <div class="about-box">
+        <h2>German Tuff Assassinations</h2>
+
+        Welcome to German Tuff Assassinations, an open-world action game inspired by classic GTA-style gameplay.<br><br>
+
+        Explore the city, steal cars from NPCs, and take down enemies using your default weapon. The world is filled with different types of NPCs, each with their own behavior, and a variety of vehicles you can hijack and use to your advantage.<br><br>
+
+        This is just the beginning. The game is actively in development, and future updates will add more content, features, and improvements.<br><br>
+
+        If you like freedom, chaos, and fast-paced action, this game is for you.<br><br>
+
+        <b>Short Version</b><br>
+        Open-world GTA-style action. Steal cars, fight NPCs, cause chaos.
+
+        <button class="close-btn" onclick="closeAbout()">CLOSE</button>
+    </div>
+</div>
+
+<!-- AUDIO -->
+<audio id="bgMusic" src="videoplayback.weba" autoplay loop></audio>
+
+<script>
+const music = document.getElementById("bgMusic");
+const musicBtn = document.querySelector(".music-btn");
+let musicOn = true;
+
+function toggleMusic() {
+    musicOn ? music.pause() : music.play();
+    musicBtn.textContent = musicOn ? "MUSIC: OFF" : "MUSIC: ON";
+    musicOn = !musicOn;
+}
+
+function playGame() {
+    window.location.href = "game.html";
+}
+
+function openAbout() {
+    document.getElementById("aboutPanel").style.display = "flex";
+}
+
+function closeAbout() {
+    document.getElementById("aboutPanel").style.display = "none";
+}
+</script>
+
+</body>
+</html>
